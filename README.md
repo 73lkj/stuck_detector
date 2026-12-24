@@ -14,13 +14,17 @@
 | Subscribe | `/odom` | `nav_msgs/msg/Odometry` | ロボットの現在位置 |
 | Publish | `/stuck` | `std_msgs/msg/Bool` | スタックしていれば `true` |
 
-判定条件は次のとおりである。
+判定条件はパラメータで変更できる。
 
-| 項目 | 値 |
-|---|---|
-| 判定の間隔 | 3秒 |
-| 判定しない速度指令 | 0.05 m/s 未満 |
-| スタックとみなす移動量 | 進むはずの距離の2割未満 |
+| パラメータ | 型 | 初期値 | 内容 |
+|---|---|---|---|
+| `check_period` | double | 3.0 | 判定の間隔 [s] |
+| `min_speed` | double | 0.05 | これ未満の速度指令では判定しない [m/s] |
+| `stuck_ratio` | double | 0.2 | 進むはずの距離に対してこの割合未満しか進まないならスタックとみなす |
+
+```
+$ ros2 run stuck_detector stuck_detector --ros-args -p check_period:=5.0
+```
 
 ## 使い方
 ノードを起動。
