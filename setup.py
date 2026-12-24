@@ -13,7 +13,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='aswe',
+    maintainer='NANAMI ISHIKAWA',
     maintainer_email='n6277377@gmail.com',
     description='TODO: Package description',
     license='BSD-3-Clause',
