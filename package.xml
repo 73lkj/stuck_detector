@@ -3,8 +3,8 @@
 <package format="3">
   <name>stuck_detector</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="n6277377@gmail.com">aswe</maintainer>
+  <description>Detect when a mobile robot is commanded to move but does not move
+  <maintainer email="n6277377@gmail.com">NANAMI ISHIKAWA</maintainer>
   <license>BSD-3-Clause</license>
 
   <test_depend>ament_copyright</test_depend>
