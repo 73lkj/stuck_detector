@@ -23,7 +23,30 @@
 | スタックとみなす移動量 | 進むはずの距離の2割未満 |
 
 ## 使い方
+ノードを起動。
 
+```
+$ ros2 run stuck_detector stuck_detector
+```
+
+別のターミナルで `/stuck` を表示。
+
+```
+$ ros2 topic echo /stuck
+```
+
+実機がない場合は、他の別のターミナルを開いて、動いていない位置と前進の指令を流すと動作確認できる。
+
+```
+$ ros2 topic pub /odom nav_msgs/msg/Odometry "{pose: {pose: {position: {x: 0.0}}}}"
+$ ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}}"
+```
+
+約3秒後に、次のような警告が出て、`/stuck` が `true` になる。
+
+```
+[WARN] [...] [stuck_detector]: stuck: moved 0.00 m in 3.0 s
+```
 ## 必要なソフトウェア
 
 - ROS 2 Jazzy
@@ -36,4 +59,6 @@
 
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
 - test/ ディレクトリの test_copyright.py、test_flake8.py、test_pep257.py は、Open Source Robotics Foundation が Apache License 2.0 で公開しているものを利用しています。
+- このパッケージのコードは、下記のスライド（CC BY-SA 4.0 by Taro Suzuki）のものを、本人の許可を得て自身の著作としたものです。
+    - https://github.com/tarolab-cit/lectures/tree/main/robosys2026
 - © 2026 Nanami Ishikawa
