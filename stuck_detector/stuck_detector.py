@@ -4,6 +4,7 @@
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
 
@@ -21,7 +22,6 @@ class StuckDetector(Node):
         self.create_subscription(Twist, '/cmd_vel', self.cmd_vel_callback, 10)
         self.create_subscription(Odometry, '/odom', self.odom_callback, 10)
 
-
     def cmd_vel_callback(self, msg):
         self.cmd_linear = msg.linear.x
         self.cmd_angular = msg.angular.z
@@ -38,7 +38,7 @@ def main():
     node = StuckDetector()              # クラスからノードを作る
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     node.destroy_node()
     rclpy.try_shutdown()
