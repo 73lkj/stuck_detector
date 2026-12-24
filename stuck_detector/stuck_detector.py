@@ -31,16 +31,14 @@ class StuckDetector(Node):
 
         self.pub = self.create_publisher(Bool, '/stuck', 10)  # パブリッシャー
         self.create_timer(0.5, self.check)  # タイマー
-        
+
     def cmd_vel_callback(self, msg):
         self.cmd_linear = msg.linear.x
         self.cmd_angular = msg.angular.z
 
-
     def odom_callback(self, msg):
         self.odom_x = msg.pose.pose.position.x
         self.odom_y = msg.pose.pose.position.y
-
 
     def check(self):
         msg = Bool()
@@ -65,8 +63,8 @@ class StuckDetector(Node):
         elapsed = (now - self.start_time).nanoseconds / 1e9
         if elapsed < 3.0:                                           # 3秒待つ
             return
-        
-         # 3秒間に進んだ距離と進んでいるはずの距離を比べる
+
+        # 3秒間に進んだ距離と進んでいるはずの距離を比べる
         distance = math.hypot(self.odom_x - self.start_x, self.odom_y - self.start_y)
         expected = abs(self.cmd_linear) * elapsed
         if distance < expected * 0.2:
