@@ -1,11 +1,14 @@
 # SPDX-FileCopyrightText: 2026 Nanami Ishikawa
 # SPDX-License-Identifier: BSD-3-Clause
 
+import math
+
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from std_msgs.msg import Bool
 
 
 class StuckDetector(Node):
