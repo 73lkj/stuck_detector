@@ -15,7 +15,7 @@ setup(
     zip_safe=True,
     maintainer='NANAMI ISHIKAWA',
     maintainer_email='n6277377@gmail.com',
-    description='TODO: Package description',
+    description='Detect when a mobile robot is commanded to move but does not move',
     license='BSD-3-Clause',
     extras_require={
         'test': [
