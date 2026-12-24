@@ -26,5 +26,14 @@ wait
 cat /tmp/stuck_detector.log
 grep -q 'stuck:' /tmp/stuck_detector.log || ng "$LINENO"
 
+### 止まれと指令した場合：スタックと判定されないはず ###
+timeout -s INT 12 ros2 run stuck_detector stuck_detector > /tmp/stuck_detector.log 2>&1 &
+sleep 2
+timeout -s INT 8 ros2 topic pub -r 5 /odom nav_msgs/msg/Odometry "{pose: {pose: {position: {x: 0.0}}}}" > /dev/null &
+timeout -s INT 8 ros2 topic pub -r 5 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}}" > /dev/null
+wait
+cat /tmp/stuck_detector.log
+grep -q 'stuck:' /tmp/stuck_detector.log && ng "$LINENO"
+
 [ "$res" = 0 ] && echo OK
 exit $res
