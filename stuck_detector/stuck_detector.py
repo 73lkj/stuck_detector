@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Nanami Ishikawa
 # SPDX-License-Identifier: BSD-3-Clause
 
-import rclpy
-from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+import rclpy
+from rclpy.node import Node
 
 
 class StuckDetector(Node):
@@ -20,6 +20,17 @@ class StuckDetector(Node):
 
         self.create_subscription(Twist, '/cmd_vel', self.cmd_vel_callback, 10)
         self.create_subscription(Odometry, '/odom', self.odom_callback, 10)
+
+
+    def cmd_vel_callback(self, msg):
+        self.cmd_linear = msg.linear.x
+        self.cmd_angular = msg.angular.z
+        self.get_logger().info(f'cmd_vel: {self.cmd_linear}')
+
+    def odom_callback(self, msg):
+        self.odom_x = msg.pose.pose.position.x
+        self.odom_y = msg.pose.pose.position.y
+        self.get_logger().info(f'odom: {self.odom_x}, {self.odom_y}')
 
 
 def main():
