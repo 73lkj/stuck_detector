@@ -11,6 +11,7 @@ class StuckDetector(Node):
         super().__init__('stuck_detector')        # ノード名
         self.get_logger().info('started')
 
+
 def main():
     rclpy.init()
     node = StuckDetector()              # クラスからノードを作る
