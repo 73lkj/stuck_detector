@@ -4,7 +4,7 @@
   <name>stuck_detector</name>
   <version>0.0.0</version>
   <description>Detect when a mobile robot is commanded to move but does not move</description>
-  <maintainer email="n6277377@gmail.com">NANAMI ISHIKAWA</maintainer>
+  <maintainer email="n6277377@gmail.com">Nanami Ishikawa</maintainer>
   <license>BSD-3-Clause</license>
 
   <test_depend>ament_copyright</test_depend>
