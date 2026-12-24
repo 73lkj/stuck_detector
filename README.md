@@ -6,7 +6,7 @@
 ## ノード
 
 ### stuck_detector
-/cmd_vel と /odom を受け取っている。3秒ごとに「進むはずの距離」と「実際に進んだ距離」を比べ、判定結果を /stuck に出すしている
+'/cmd_vel' と '/odom' を受け取っている。3秒ごとに「進むはずの距離」と「実際に進んだ距離」を比べ、判定結果を /stuck に出している。
 
 | 種類 | トピック名 | メッセージ型 | 内容 |
 |---|---|---|---|
@@ -29,7 +29,7 @@
 $ ros2 run stuck_detector stuck_detector
 ```
 
-別のターミナルで `/stuck` を表示。
+別のターミナル(ターミナル2)で `/stuck` を表示。
 
 ```
 $ ros2 topic echo /stuck
@@ -37,8 +37,13 @@ $ ros2 topic echo /stuck
 
 実機がない場合は、他の別のターミナルを開いて、動いていない位置と前進の指令を流すと動作確認できる。
 
+ターミナル3
 ```
 $ ros2 topic pub /odom nav_msgs/msg/Odometry "{pose: {pose: {position: {x: 0.0}}}}"
+```
+
+ターミナル4
+```
 $ ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}}"
 ```
 
