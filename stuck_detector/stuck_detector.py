@@ -4,6 +4,7 @@
 import rclpy
 from rclpy.node import Node
 
+
 class StuckDetector(Node):
 
     def __init__(self):
@@ -12,7 +13,7 @@ class StuckDetector(Node):
 
 def main():
     rclpy.init()
-    node = class StuckDetector(Node)              # クラスからノードを作る
+    node = StuckDetector()              # クラスからノードを作る
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

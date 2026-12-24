@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'stuck_detector = stuck_detector.stuck_detector:main',
         ],
     },
 )
