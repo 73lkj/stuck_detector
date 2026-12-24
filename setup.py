@@ -13,7 +13,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='NANAMI ISHIKAWA',
+    maintainer='Nanami Ishikawa',
     maintainer_email='n6277377@gmail.com',
     description='Detect when a mobile robot is commanded to move but does not move',
     license='BSD-3-Clause',
