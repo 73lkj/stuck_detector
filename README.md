@@ -6,7 +6,7 @@
 ## ノード
 
 ### stuck_detector
-'/cmd_vel' と '/odom' を受け取っている。3秒ごとに「進むはずの距離」と「実際に進んだ距離」を比べ、判定結果を /stuck に出している。
+`/cmd_vel'` と `/odom` を受け取っている。3秒ごとに「進むはずの距離」と「実際に進んだ距離」を比べ、判定結果を /stuck に出している。
 
 | 種類 | トピック名 | メッセージ型 | 内容 |
 |---|---|---|---|
@@ -52,6 +52,7 @@ $ ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}}"
 ```
 [WARN] [...] [stuck_detector]: stuck: moved 0.00 m in 3.0 s
 ```
+
 ## 必要なソフトウェア
 
 - ROS 2 Jazzy
